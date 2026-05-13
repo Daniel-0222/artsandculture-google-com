@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Google Arts & Culture{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <!-- Fixed Top Navigation Bar -->
+  <nav class="top-nav">
+    <div class="nav-left">
+      <a href="/" class="nav-logo">
+        <span class="logo-icon">🎨</span>
+        <span class="logo-text"><span class="logo-arts">Arts</span> &amp; <span class="logo-culture">Culture</span></span>
+      </a>
+    </div>
+    <div class="nav-right">
+      <div class="search-container">
+        <button class="search-toggle" aria-label="Search">🔍</button>
+        <form class="search-form" action="/search" method="GET">
+          <input type="text" name="q" placeholder="Search artists, artworks, collections..." autocomplete="off">
+          <button type="submit" aria-label="Submit search">🔍</button>
+          <button type="button" class="search-close" aria-label="Close search">✕</button>
+        </form>
+      </div>
+      <button class="menu-toggle" aria-label="Open menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- Mobile Slide-Out Menu -->
+  <div class="slide-menu" id="slideMenu">
+    <div class="slide-menu-overlay"></div>
+    <div class="slide-menu-panel">
+      <button class="slide-menu-close" aria-label="Close menu">✕</button>
+      <ul class="slide-menu-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/explore">Explore</a></li>
+        <li><a href="/artists">Artists</a></li>
+        <li><a href="/collections">Collections</a></li>
+        <li class="has-submenu">
+          <a href="#" class="submenu-toggle">Categories</a>
+          <ul class="submenu">
+            <li><a href="/category/medium">Mediums</a></li>
+            <li><a href="/category/movement">Movements</a></li>
+            <li><a href="/category/event">Events</a></li>
+            <li><a href="/category/figure">Figures</a></li>
+            <li><a href="/category/place">Places</a></li>
+          </ul>
+        </li>
+        <li><a href="/favorites">Favorites</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p class="footer-brand">Google Arts &amp; Culture &mdash; Mock Site</p>
+      <nav class="footer-links">
+        <a href="/artists">Artists</a>
+        <a href="/collections">Collections</a>
+        <a href="/explore">Explore</a>
+      </nav>
+      <p class="footer-note">Powered by Flask</p>
+    </div>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

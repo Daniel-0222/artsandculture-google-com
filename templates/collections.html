@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Collections — Google Arts & Culture{% endblock %}
+
+{% block content %}
+<section class="collection-list-page">
+  <h1 class="page-title">Collections</h1>
+
+  <div class="collection-grid">
+    {% for collection in collections %}
+    <a href="/collection/{{ collection.id }}" class="collection-card">
+      <div class="card-image" style="background-image: url('{{ collection.image_url }}')"></div>
+      <div class="card-info">
+        <h3 class="card-title">{{ collection.name }}</h3>
+        <p class="card-subtitle">{{ collection.city }}, {{ collection.country }}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

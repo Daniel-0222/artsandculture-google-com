@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}{{ collection.name }} — Google Arts & Culture{% endblock %}
+
+{% block content %}
+<section class="collection-detail-page">
+  <!-- Collection Banner Image -->
+  <div class="collection-banner">
+    <img src="{{ collection.image_url }}" alt="{{ collection.name }}" class="collection-banner-image">
+  </div>
+
+  <!-- Collection Info -->
+  <div class="collection-info">
+    <h1 class="collection-name">{{ collection.name }}</h1>
+    <p class="collection-location">{{ collection.city }}, {{ collection.country }}</p>
+    {% if collection.description %}
+    <p class="collection-description">{{ collection.description }}</p>
+    {% endif %}
+  </div>
+
+  <!-- Artworks in Collection -->
+  {% if artworks %}
+  <section class="collection-artworks">
+    <h2 class="section-title">Artworks in this Collection</h2>
+    <div class="artwork-grid">
+      {% for artwork in artworks %}
+      <a href="/artwork/{{ artwork.id }}" class="artwork-card">
+        <div class="card-image" style="background-image: url('{{ artwork.image_url }}')"></div>
+        <div class="card-info">
+          <h3 class="card-title">{{ artwork.title }}</h3>
+          <p class="card-subtitle">{{ artwork.artist.name if artwork.artist else '' }}, {{ artwork.year }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</section>
+{% endblock %}

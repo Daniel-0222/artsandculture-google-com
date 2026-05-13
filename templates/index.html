@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Google Arts & Culture{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+  {% if featured_artwork and featured_artwork|length > 0 %}
+  <div class="hero-background" style="background-image: url('{{ featured_artwork[0].image_url }}')">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <h1 class="hero-title">{{ featured_artwork[0].title }}</h1>
+        <p class="hero-subtitle">{{ featured_artwork[0].artist.name if featured_artwork[0].artist else '' }}</p>
+        <a href="/explore" class="hero-button">Explore</a>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="hero-background">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <h1 class="hero-title">Discover Art &amp; Culture</h1>
+        <a href="/explore" class="hero-button">Explore</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+<!-- Popular Artworks Section -->
+{% if popular_artworks %}
+<section class="home-section">
+  <h2 class="section-title">Popular Artworks</h2>
+  <div class="scroll-row">
+    {% for artwork in popular_artworks %}
+    <a href="/artwork/{{ artwork.id }}" class="artwork-card">
+      <div class="card-image" style="background-image: url('{{ artwork.image_url }}')"></div>
+      <div class="card-info">
+        <h3 class="card-title">{{ artwork.title }}</h3>
+        <p class="card-subtitle">{{ artwork.artist.name if artwork.artist else '' }}, {{ artwork.year }}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Explore by Artist Section -->
+{% if featured_artists %}
+<section class="home-section">
+  <h2 class="section-title">Explore by Artist</h2>
+  <div class="scroll-row">
+    {% for artist in featured_artists %}
+    <a href="/artist/{{ artist.id }}" class="artist-card">
+      <div class="card-image round" style="background-image: url('{{ artist.image_url }}')"></div>
+      <h3>{{ artist.name }}</h3>
+      <p>{{ artist.nationality }}, {{ artist.birth_year }}–{{ artist.death_year }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Explore by Medium Section -->
+{% if mediums %}
+<section class="home-section">
+  <h2 class="section-title">Explore by Medium</h2>
+  <div class="scroll-row">
+    {% for medium in mediums %}
+    <a href="/category/medium/{{ medium.name }}" class="category-card">
+      <div class="card-image" style="background-image: url('{{ medium.image_url }}')"></div>
+      <h3>{{ medium.name }}</h3>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Virtual Collections Section -->
+{% if collections %}
+<section class="home-section">
+  <h2 class="section-title">Virtual Collections</h2>
+  <div class="scroll-row">
+    {% for collection in collections %}
+    <a href="/collection/{{ collection.id }}" class="collection-card">
+      <div class="card-image" style="background-image: url('{{ collection.image_url }}')"></div>
+      <div class="card-info">
+        <h3 class="card-title">{{ collection.name }}</h3>
+        <p class="card-subtitle">{{ collection.city }}, {{ collection.country }}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

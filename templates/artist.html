@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{{ artist.name }} — Google Arts & Culture{% endblock %}
+
+{% block content %}
+<section class="artist-detail-page">
+  <!-- Artist Portrait -->
+  <div class="artist-header">
+    <div class="artist-portrait">
+      <img src="{{ artist.image_url }}" alt="{{ artist.name }}" class="artist-portrait-image">
+    </div>
+    <div class="artist-info">
+      <h1 class="artist-name">{{ artist.name }}</h1>
+      <p class="artist-subtitle">{{ artist.nationality }}, {{ artist.birth_year }}–{{ artist.death_year }}</p>
+    </div>
+  </div>
+
+  <!-- Bio -->
+  {% if artist.bio %}
+  <div class="artist-bio">
+    <p>{{ artist.bio }}</p>
+  </div>
+  {% endif %}
+
+  <!-- Artworks by Artist -->
+  {% if artworks %}
+  <section class="artist-artworks">
+    <h2 class="section-title">Artworks by {{ artist.name }}</h2>
+    <div class="artwork-grid">
+      {% for artwork in artworks %}
+      <a href="/artwork/{{ artwork.id }}" class="artwork-card">
+        <div class="card-image" style="background-image: url('{{ artwork.image_url }}')"></div>
+        <div class="card-info">
+          <h3 class="card-title">{{ artwork.title }}</h3>
+          <p class="card-subtitle">{{ artwork.artist.name if artwork.artist else '' }}, {{ artwork.year }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</section>
+{% endblock %}

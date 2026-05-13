@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Search: {{ query }} — Google Arts & Culture{% endblock %}
+
+{% block content %}
+<section class="search-results-page">
+  <h1 class="page-title">Results for '{{ query }}'</h1>
+
+  {% if not artworks and not artists and not collections %}
+  <div class="no-results">
+    <p>No results found for '{{ query }}'.</p>
+    <p>Try a different search term or browse our <a href="/explore">Explore</a> page.</p>
+  </div>
+  {% endif %}
+
+  <!-- Artworks Results -->
+  {% if artworks %}
+  <section class="results-section">
+    <h2 class="section-title">Artworks ({{ artworks|length }})</h2>
+    <div class="artwork-grid">
+      {% for artwork in artworks %}
+      <a href="/artwork/{{ artwork.id }}" class="artwork-card">
+        <div class="card-image" style="background-image: url('{{ artwork.image_url }}')"></div>
+        <div class="card-info">
+          <h3 class="card-title">{{ artwork.title }}</h3>
+          <p class="card-subtitle">{{ artwork.artist.name if artwork.artist else '' }}, {{ artwork.year }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- Artists Results -->
+  {% if artists %}
+  <section class="results-section">
+    <h2 class="section-title">Artists ({{ artists|length }})</h2>
+    <div class="artist-grid">
+      {% for artist in artists %}
+      <a href="/artist/{{ artist.id }}" class="artist-card">
+        <div class="card-image round" style="background-image: url('{{ artist.image_url }}')"></div>
+        <h3>{{ artist.name }}</h3>
+        <p>{{ artist.nationality }}, {{ artist.birth_year }}–{{ artist.death_year }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- Collections Results -->
+  {% if collections %}
+  <section class="results-section">
+    <h2 class="section-title">Collections ({{ collections|length }})</h2>
+    <div class="collection-grid">
+      {% for collection in collections %}
+      <a href="/collection/{{ collection.id }}" class="collection-card">
+        <div class="card-image" style="background-image: url('{{ collection.image_url }}')"></div>
+        <div class="card-info">
+          <h3 class="card-title">{{ collection.name }}</h3>
+          <p class="card-subtitle">{{ collection.city }}, {{ collection.country }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</section>
+{% endblock %}

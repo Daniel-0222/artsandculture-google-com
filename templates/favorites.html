@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Your Favorites — Google Arts & Culture{% endblock %}
+
+{% block content %}
+<section class="favorites-page">
+  <h1 class="page-title">Your Favorites</h1>
+
+  {% if artworks %}
+  <div class="artwork-grid">
+    {% for artwork in artworks %}
+    <div class="favorite-card-wrapper">
+      <a href="/artwork/{{ artwork.id }}" class="artwork-card">
+        <div class="card-image" style="background-image: url('{{ artwork.image_url }}')"></div>
+        <div class="card-info">
+          <h3 class="card-title">{{ artwork.title }}</h3>
+          <p class="card-subtitle">{{ artwork.artist.name if artwork.artist else '' }}, {{ artwork.year }}</p>
+        </div>
+      </a>
+      <button class="remove-favorite-btn" data-artwork-id="{{ artwork.id }}" aria-label="Remove from favorites">
+        <span class="heart-icon">♥</span>
+        <span class="remove-text">Remove</span>
+      </button>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-favorites">
+    <p>No favorites yet. Start exploring and save artworks you love!</p>
+    <a href="/explore" class="explore-link">Start Exploring</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

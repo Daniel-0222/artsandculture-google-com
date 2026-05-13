@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}{{ artwork.title }} — Google Arts & Culture{% endblock %}
+
+{% block content %}
+<section class="artwork-detail-page">
+  <!-- Large Artwork Image -->
+  <div class="artwork-image-container">
+    <img src="{{ artwork.image_url }}" alt="{{ artwork.title }}" class="artwork-full-image">
+  </div>
+
+  <!-- Artwork Info Panel -->
+  <div class="artwork-info-panel">
+    <h1 class="artwork-title">{{ artwork.title }}</h1>
+
+    <div class="artwork-meta">
+      {% if artist %}
+      <p class="artwork-artist">
+        <a href="/artist/{{ artist.id }}">{{ artist.name }}</a>
+        {% if artist.nationality %}<span class="artist-nationality">({{ artist.nationality }})</span>{% endif %}
+      </p>
+      {% endif %}
+
+      {% if artwork.year %}
+      <p class="artwork-year"><strong>Year:</strong> {{ artwork.year }}</p>
+      {% endif %}
+
+      {% if artwork.medium %}
+      <p class="artwork-medium"><strong>Medium:</strong> {{ artwork.medium }}</p>
+      {% endif %}
+
+      {% if artwork.dimensions %}
+      <p class="artwork-dimensions"><strong>Dimensions:</strong> {{ artwork.dimensions }}</p>
+      {% endif %}
+    </div>
+
+    {% if artwork.description %}
+    <div class="artwork-description">
+      <p>{{ artwork.description }}</p>
+    </div>
+    {% endif %}
+
+    {% if collection %}
+    <div class="artwork-collection">
+      <p><strong>Collection:</strong> <a href="/collection/{{ collection.id }}">{{ collection.name }}</a></p>
+      <p class="collection-location">{{ collection.city }}, {{ collection.country }}</p>
+    </div>
+    {% endif %}
+
+    <!-- Favorite Button -->
+    <div class="favorite-action">
+      <button class="favorite-btn {% if is_favorited %}active{% endif %}" data-artwork-id="{{ artwork.id }}">
+        <span class="heart-icon">{% if is_favorited %}♥{% else %}♡{% endif %}</span>
+        <span class="favorite-text">{% if is_favorited %}Remove from favorites{% else %}Add to favorites{% endif %}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Related Works Section -->
+  {% if related_works %}
+  <section class="related-works">
+    <h2 class="section-title">Related Works</h2>
+    <div class="scroll-row">
+      {% for work in related_works %}
+      <a href="/artwork/{{ work.id }}" class="artwork-card">
+        <div class="card-image" style="background-image: url('{{ work.image_url }}')"></div>
+        <div class="card-info">
+          <h3 class="card-title">{{ work.title }}</h3>
+          <p class="card-subtitle">{{ work.artist.name if work.artist else '' }}, {{ work.year }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</section>
+{% endblock %}
